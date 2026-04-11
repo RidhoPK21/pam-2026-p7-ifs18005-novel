@@ -28,31 +28,46 @@ class _HomeBody extends StatelessWidget {
         children: [
           // Banner utama
           Card(
-            margin: const EdgeInsets.symmetric(horizontal: 8),
+            margin: const EdgeInsets.symmetric(horizontal: 16),
             elevation: 4,
             color: colorScheme.surface,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                '🌳 Delcom Plants 🌳',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: colorScheme.primary,
-                ),
-                textAlign: TextAlign.center,
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                children: [
+                  Text(
+                    '📚 Delcom Novels 📚',
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Selamat datang! Temukan petualangan baru dan kisah inspiratif di setiap halamannya.',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
             ),
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 24),
 
-          // Grid emoji tanaman
+          // Grid emoji literasi / novel
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: ['🌱', '🌿', '🍃', '🥬'].map((emoji) {
+            children: ['📖', '📚', '🖋️', '🔖'].map((emoji) {
               return Card(
-                margin: const EdgeInsets.all(8),
+                margin: const EdgeInsets.symmetric(horizontal: 8),
                 elevation: 4,
                 color: colorScheme.surface,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Text(

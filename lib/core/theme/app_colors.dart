@@ -70,3 +70,70 @@ const Color kDarkOnSurface = Color(0xFFEAEAEA);
 const Color kDarkSurfaceVariant = Color(0xFF3A423A);
 const Color kDarkOnSurfaceVariant = Color(0xFFC4C7C4);
 const Color kDarkOutline = Color(0xFF8E918E);
+
+
+/* =========================
+   BRAND COLORS (NOVEL THEME)
+   ========================= */
+const Color kNovelPurple = Color(0xFF5E35B1);       // Ungu elegan untuk novel
+const Color kNovelPurpleLight = Color(0xFF9575CD);  // Ungu lebih terang
+const Color kNovelPurpleDark = Color(0xFF311B92);   // Ungu lebih gelap
+const Color kNovelAccent = Color(0xFFFFB300);       // Kuning/Amber sebagai aksen
+
+/* =========================
+   LIGHT THEME (NOVEL THEME)
+   ========================= */
+const Color kNovelLightPrimary = kNovelPurple;
+const Color kNovelLightOnPrimary = Colors.white;
+const Color kNovelLightPrimaryContainer = Color(0xFFD1C4E9);
+const Color kNovelLightOnPrimaryContainer = Color(0xFF1A1041);
+
+const Color kNovelLightSecondary = kNovelAccent;
+const Color kNovelLightOnSecondary = Color(0xFF332400);
+const Color kNovelLightSecondaryContainer = Color(0xFFFFE082);
+const Color kNovelLightOnSecondaryContainer = Color(0xFF332400);
+
+const Color kNovelLightTertiary = kNovelPurpleDark;
+const Color kNovelLightOnTertiary = Colors.white;
+
+const Color kNovelLightError = Color(0xFFBA1A1A);
+const Color kNovelLightOnError = Colors.white;
+const Color kNovelLightErrorContainer = Color(0xFFFFDAD6);
+const Color kNovelLightOnErrorContainer = Color(0xFF410002);
+
+const Color kNovelLightBackground = Color(0xFFFAF8FC);
+const Color kNovelLightOnBackground = Color(0xFF121212);
+const Color kNovelLightSurface = Color(0xFFFDFBFD);
+const Color kNovelLightOnSurface = Color(0xFF121212);
+const Color kNovelLightSurfaceVariant = Color(0xFFE6E1EE);
+const Color kNovelLightOnSurfaceVariant = Color(0xFF48454E);
+const Color kNovelLightOutline = Color(0xFF7A757F);
+
+/* =========================
+   DARK THEME (NOVEL THEME)
+   ========================= */
+const Color kNovelDarkPrimary = kNovelPurpleLight;
+const Color kNovelDarkOnPrimary = Colors.black;
+const Color kNovelDarkPrimaryContainer = Color(0xFF381E72);
+const Color kNovelDarkOnPrimaryContainer = Color(0xFFEADDFF);
+
+const Color kNovelDarkSecondary = kNovelAccent;
+const Color kNovelDarkOnSecondary = Color(0xFF332400);
+const Color kNovelDarkSecondaryContainer = Color(0xFF664800);
+const Color kNovelDarkOnSecondaryContainer = Color(0xFFFFE082);
+
+const Color kNovelDarkTertiary = kNovelPurpleLight;
+const Color kNovelDarkOnTertiary = Colors.black;
+
+const Color kNovelDarkError = Color(0xFFFFB4AB);
+const Color kNovelDarkOnError = Color(0xFF690005);
+const Color kNovelDarkErrorContainer = Color(0xFF93000A);
+const Color kNovelDarkOnErrorContainer = Color(0xFFFFDAD6);
+
+const Color kNovelDarkBackground = Color(0xFF131115);
+const Color kNovelDarkOnBackground = Color(0xFFE6E1E5);
+const Color kNovelDarkSurface = Color(0xFF141218);
+const Color kNovelDarkOnSurface = Color(0xFFE6E1E5);
+const Color kNovelDarkSurfaceVariant = Color(0xFF49454F);
+const Color kNovelDarkOnSurfaceVariant = Color(0xFFCAC4D0);
+const Color kNovelDarkOutline = Color(0xFF938F99);

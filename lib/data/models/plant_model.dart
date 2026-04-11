@@ -1,5 +1,7 @@
 // lib/data/models/plant_model.dart
 
+import '../../core/constants/api_constants.dart';
+
 /// Model data untuk tanaman
 /// Menggunakan immutable class (best practice Flutter/Dart)
 class PlantModel {
@@ -17,8 +19,8 @@ class PlantModel {
   final String? id;
   final String nama;
 
-  /// URL publik gambar dari server, contoh: "https://host/static/plants/uuid.png"
-  /// Dapat langsung digunakan oleh Image.network()
+  /// URL publik gambar dari server
+  /// Dirakit secara dinamis di factory fromJson
   final String gambar;
 
   /// Path relatif file di server, contoh: "uploads/plants/uuid.png"
@@ -29,12 +31,20 @@ class PlantModel {
   final String efekSamping;
 
   /// Membuat PlantModel dari JSON (response API)
-  /// Key JSON menggunakan camelCase sesuai response Ktor
+  /// Menggabungkan BaseUrl dengan endpoint: /plants/{id}/image
   factory PlantModel.fromJson(Map<String, dynamic> json) {
+    // Membaca ID dari kunci 'id' atau 'plantId' agar lebih aman
+    final id = (json['id'] ?? json['plantId']) as String?;
+
+    // Merakit URL gambar secara otomatis mengarah ke endpoint image di Ktor
+    final imageUrl = id != null
+        ? '${ApiConstants.baseUrl}/plants/$id/image'
+        : '';
+
     return PlantModel(
-      id: json['id'] as String?,
+      id: id,
       nama: json['nama'] as String? ?? '',
-      gambar: json['gambar'] as String? ?? '',
+      gambar: imageUrl, // Menggunakan URL yang sudah dirakit
       pathGambar: json['pathGambar'] as String? ?? '',
       deskripsi: json['deskripsi'] as String? ?? '',
       manfaat: json['manfaat'] as String? ?? '',

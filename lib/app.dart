@@ -6,6 +6,9 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_notifier.dart';
 import 'providers/plant_provider.dart';
+// --- Tambahan import untuk NovelProvider ---
+import 'providers/novel_provider.dart';
+// -------------------------------------------
 
 class DelcomPlantsApp extends StatefulWidget {
   const DelcomPlantsApp({super.key});
@@ -30,13 +33,17 @@ class _DelcomPlantsAppState extends State<DelcomPlantsApp> {
       // MultiProvider menyuntikkan semua provider ke widget tree
       child: MultiProvider(
         providers: [
+          // Provider Plant tetap dipertahankan
           ChangeNotifierProvider(create: (_) => PlantProvider()),
+          // --- Tambahan Provider Novel ---
+          ChangeNotifierProvider(create: (_) => NovelProvider()),
+          // -------------------------------
         ],
         child: ValueListenableBuilder<ThemeMode>(
           valueListenable: _themeNotifier,
           builder: (context, themeMode, child) {
             return MaterialApp.router(
-              title: 'Delcom Plants',
+              title: 'Delcom Novels', // Diubah menjadi Delcom Novels
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               themeMode: themeMode,

@@ -11,6 +11,13 @@ import '../../features/profile/profile_screen.dart';
 import '../constants/route_constants.dart';
 import '../../shared/widgets/bottom_nav_widget.dart';
 
+// --- Tambahan Import untuk Novel ---
+import '../../features/novels/novels_screen.dart';
+import '../../features/novels/novels_add_screen.dart';
+import '../../features/novels/novels_detail_screen.dart';
+import '../../features/novels/novels_edit_screen.dart';
+// -----------------------------------
+
 final GoRouter appRouter = GoRouter(
   initialLocation: RouteConstants.home,
   routes: [
@@ -32,6 +39,12 @@ final GoRouter appRouter = GoRouter(
           path: RouteConstants.profile,
           builder: (context, state) => const ProfileScreen(),
         ),
+        // --- Tambahan Route untuk Halaman Utama Novel ---
+        GoRoute(
+          path: '/novels', // Jika Anda menambahkan RouteConstants.novels, Anda bisa menggantinya ke konstanta tersebut
+          builder: (context, state) => const NovelsScreen(),
+        ),
+        // ------------------------------------------------
       ],
     ),
 
@@ -55,6 +68,27 @@ final GoRouter appRouter = GoRouter(
         return PlantsEditScreen(plantId: id);
       },
     ),
+
+    // --- Tambahan Route CRUD untuk Novel di luar ShellRoute ---
+    GoRoute(
+      path: '/novels/add',
+      builder: (context, state) => const NovelsAddScreen(),
+    ),
+    GoRoute(
+      path: '/novels/:id',
+      builder: (context, state) {
+        final id = state.pathParameters['id'] ?? '';
+        return NovelsDetailScreen(novelId: id);
+      },
+    ),
+    GoRoute(
+      path: '/novels/:id/edit',
+      builder: (context, state) {
+        final id = state.pathParameters['id'] ?? '';
+        return NovelsEditScreen(novelId: id);
+      },
+    ),
+    // ----------------------------------------------------------
   ],
 );
 

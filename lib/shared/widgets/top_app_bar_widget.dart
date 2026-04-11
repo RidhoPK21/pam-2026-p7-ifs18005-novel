@@ -80,7 +80,8 @@ class _TopAppBarWidgetState extends State<TopAppBarWidget> {
           if (context.canPop()) {
             context.pop();
           } else {
-            context.go(RouteConstants.plants);
+            // Ubah fallback ke halaman Novels atau Home
+            context.go(RouteConstants.novels);
           }
         },
       )
@@ -91,7 +92,8 @@ class _TopAppBarWidgetState extends State<TopAppBarWidget> {
         controller: _searchController,
         autofocus: true,
         decoration: InputDecoration(
-          hintText: 'Cari tanaman...',
+          // Ubah placeholder pencarian
+          hintText: 'Cari novel...',
           border: InputBorder.none,
           hintStyle: TextStyle(color: colorScheme.onSurfaceVariant),
         ),
@@ -104,7 +106,6 @@ class _TopAppBarWidgetState extends State<TopAppBarWidget> {
       // Aksi di kanan
       actions: [
         // Tombol toggle dark/light mode
-        // Menampilkan ikon matahari (light) atau bulan (dark) sesuai mode aktif
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
           transitionBuilder: (child, animation) => RotationTransition(
@@ -112,7 +113,6 @@ class _TopAppBarWidgetState extends State<TopAppBarWidget> {
             child: FadeTransition(opacity: animation, child: child),
           ),
           child: IconButton(
-            // key unik agar AnimatedSwitcher mendeteksi pergantian widget
             key: ValueKey(isDark),
             icon: Icon(isDark ?  Icons.dark_mode_outlined : Icons.light_mode_outlined),
             tooltip: isDark ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode',

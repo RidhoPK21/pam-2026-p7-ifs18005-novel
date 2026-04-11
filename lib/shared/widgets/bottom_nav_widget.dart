@@ -36,6 +36,14 @@ class BottomNavWidget extends StatelessWidget {
       icon: Icons.eco_outlined,
       activeIcon: Icons.eco,
     ),
+    // --- Tambahan Menu Novels ---
+    _NavItem(
+      label: 'Novels',
+      route: RouteConstants.novels,
+      icon: Icons.menu_book_outlined,
+      activeIcon: Icons.menu_book,
+    ),
+    // ----------------------------
     _NavItem(
       label: 'Profile',
       route: RouteConstants.profile,
@@ -110,7 +118,10 @@ class BottomNavWidget extends StatelessWidget {
   int _getSelectedIndex(String location) {
     if (location == RouteConstants.home) return 0;
     if (location.startsWith(RouteConstants.plants)) return 1;
-    if (location.startsWith(RouteConstants.profile)) return 2;
+    // --- Tambahan Indeks Novels ---
+    if (location.startsWith(RouteConstants.novels)) return 2;
+    if (location.startsWith(RouteConstants.profile)) return 3; // Profile bergeser ke indeks 3
+    // ------------------------------
     return 0;
   }
 }
